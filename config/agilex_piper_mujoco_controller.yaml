@@ -1,7 +1,7 @@
 mujoco_sim_ros2_node:
   ros__parameters:
     model_package: agilex_piper_mujoco
-    model_file: 'models/scene.xml'
+    model_file: 'models/agilex_piper/scene.xml'
     physics_plugins:
       - 'mujoco_ros2_control::MujocoRos2ControlPlugin'
 
