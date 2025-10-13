@@ -1,0 +1,51 @@
+mujoco_sim_ros2_node:
+  ros__parameters:
+    model_package: agilex_piper_mujoco
+    model_file: 'models/scene.xml'
+    physics_plugins:
+      - 'mujoco_ros2_control::MujocoRos2ControlPlugin'
+
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    agilex_piper_joint_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+    agilex_piper_gripper_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+agilex_piper_joint_position_controller:
+  ros__parameters:
+    joints:
+      - joint1  # Base rotation
+      - joint2  # Shoulder
+      - joint3  # Elbow
+      - joint4  # Wrist 1
+      - joint5  # Wrist 2
+      - joint6  # Wrist 3
+
+    interface_name: position
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+agilex_piper_gripper_position_controller:
+  ros__parameters:
+    joints:
+      - joint7  # Left gripper finger
+      - joint8  # Right gripper finger
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
