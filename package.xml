@@ -23,6 +23,14 @@
   <exec_depend>ros2_controllers</exec_depend>
   <exec_depend>position_controllers</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>cartesian_motion_controller</exec_depend>
+
+  <!-- ROS 2 Control message dependencies -->
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
 
   <!-- MuJoCo simulation dependencies -->
   <exec_depend>mujoco_sim_ros2</exec_depend>
