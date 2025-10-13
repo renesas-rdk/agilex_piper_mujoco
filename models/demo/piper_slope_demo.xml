@@ -16,19 +16,19 @@
     <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
     
-    <!-- Demo slope meshes (relative to models/demo/ directory) -->
-    <mesh file="assets/bottom_fence_left.stl" scale="0.018 0.02 0.02"/>
-    <mesh file="assets/bottom_fence_right.stl" scale="0.018 0.02 0.02"/>
-    <mesh file="assets/top_fence_left.stl" scale="0.018 0.02 0.02"/>
-    <mesh file="assets/top_fence_right.stl" scale="0.018 0.02 0.02"/>
-    <mesh file="assets/stopper.stl" scale="0.018 0.02 0.02"/>
-    <mesh file="assets/top_slope.stl" scale="0.018 0.02 0.02"/>
-    <mesh file="assets/bottom_slope.stl" scale="0.018 0.02 0.02"/>
-    <mesh file="assets/stopper_left.stl" scale="0.018 0.02 0.015"/>
-    <mesh file="assets/stopper_right.stl" scale="0.018 0.02 0.015"/>
-    <mesh file="assets/bottom_support_left.stl" scale="0.018 0.02 0.02"/>
-    <mesh file="assets/bottom_support_right.stl" scale="0.018 0.02 0.02"/>
-    
+    <!-- Demo slope meshes (relative to models/demo/ directory) - scaled to 50% -->
+    <mesh file="assets/bottom_fence_left.stl" scale="0.009 0.012 0.01"/>
+    <mesh file="assets/bottom_fence_right.stl" scale="0.009 0.012 0.01"/>
+    <mesh file="assets/top_fence_left.stl" scale="0.009 0.012 0.01"/>
+    <mesh file="assets/top_fence_right.stl" scale="0.009 0.012 0.01"/>
+    <mesh file="assets/stopper.stl" scale="0.009 0.012 0.01"/>
+    <mesh file="assets/top_slope.stl" scale="0.009 0.012 0.01"/>
+    <mesh file="assets/bottom_slope.stl" scale="0.009 0.012 0.01"/>
+    <mesh file="assets/stopper_left.stl" scale="0.009 0.012 0.0075"/>
+    <mesh file="assets/stopper_right.stl" scale="0.009 0.012 0.0075"/>
+    <mesh file="assets/bottom_support_left.stl" scale="0.009 0.012 0.01"/>
+    <mesh file="assets/bottom_support_right.stl" scale="0.009 0.012 0.01"/>
+
     <!--  Piper robot materials -->
     <material name="gray_mat" rgba="0.59 0.59 0.59 1"/>
     <material name="light_gray_mat" rgba="0.98 0.98 0.98 1"/>
@@ -132,70 +132,70 @@
     <light pos="0 0 1.5" dir="0 0 -1" directional="true" />
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" />
 
-    <!-- Demo objects: balls and cylinders -->
-    <body name="ball1" pos="0.5 0.0 0.4">
+    <!-- Demo objects: balls and cylinders - scaled to 50%, aligned at x=0.30 -->
+    <body name="ball1" pos="0.30 0.0 0.2">
       <freejoint/>
-      <geom type="sphere" name="ball1" size="0.033" condim="3"
+      <geom type="sphere" name="ball1" size="0.0165" condim="3"
        friction="1 .03 .003" rgba="0 0.6 0 1" contype="1" conaffinity="1" solref="0.01 1" density="600"/>
     </body>
-    <body name="ball2" pos="0.5 0.2 0.8">
+    <body name="ball2" pos="0.30 0.1 0.4">
       <freejoint/>
-      <geom type="sphere" name="ball2" size="0.033" condim="3"
+      <geom type="sphere" name="ball2" size="0.0165" condim="3"
        friction="1 .03 .003" rgba="0.6 0.6 0 1" contype="1" conaffinity="1" solref="0.01 1" density="600"/>
     </body>
-    <body name="ball3" pos="0.5 0.5 0.9">
+    <body name="ball3" pos="0.30 0.20 0.45">
       <freejoint/>
-      <geom type="sphere" name="ball3" size="0.033" condim="3"
+      <geom type="sphere" name="ball3" size="0.0165" condim="3"
        friction="1 .03 .003" rgba="0.0 0.2 0.7 1" contype="1" conaffinity="1" solref="0.01 1" density="600"/>
     </body>
-    <body name="cylinder1" pos="0.51 -0.32 0.1" euler="0 1.5708 0">
+    <body name="cylinder1" pos="0.30 -0.05 0.05" euler="0 1.5708 0">
       <freejoint/>
-      <geom type="cylinder" name="cylinder1" size="0.032 0.027 0.01" condim="3"
+      <geom type="cylinder" name="cylinder1" size="0.016 0.0135 0.005" condim="3"
         rgba="0 0.7 0.7 1" contype="1" conaffinity="1" solref="0.01 1" density="500" friction="0.01 0.003 .0003"/>
     </body>
-    <body name="cylinder2" pos="0.51 0.1 0.5" euler="0 1.5708 0">
+    <body name="cylinder2" pos="0.30 0.05 0.25" euler="0 1.5708 0">
       <freejoint/>
-      <geom type="cylinder" name="cylinder2" size="0.032 0.027 0.01" condim="3"
+      <geom type="cylinder" name="cylinder2" size="0.016 0.0135 0.005" condim="3"
         rgba="0.7 0.2 0 1" contype="1" conaffinity="1" solref="0.01 1" density="500" friction="0.01 0.003 .0003"/>
     </body>
-    <body name="cylinder3" pos="0.51 0.3 0.5" euler="0 1.5708 0">
+    <body name="cylinder3" pos="0.30 0.15 0.25" euler="0 1.5708 0">
       <freejoint/>
-      <geom type="cylinder" name="cylinder3" size="0.032 0.027 0.01" condim="3"
+      <geom type="cylinder" name="cylinder3" size="0.016 0.0135 0.005" condim="3"
         rgba="0.3 0.2 0.7 1" contype="1" conaffinity="1" solref="0.01 1" density="500" friction="0.01 0.003 .0003"/>
     </body>
 
-    <!-- Slope structure -->
-    <body name="bottom_fence_left" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <!-- Slope structure - aligned at x=0.3 with balls -->
+    <body name="bottom_fence_left" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="bottom_fence_left" mesh="bottom_fence_left" rgba="0 0.369 0.722 1" friction="0 0 0"/>
     </body>
-    <body name="bottom_fence_right" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="bottom_fence_right" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="bottom_fence_right" mesh="bottom_fence_right" rgba="0 0.369 0.722 1" friction="0 0 0"/>
     </body>
-    <body name="top_fence_left" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="top_fence_left" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="top_fence_left" mesh="top_fence_left" rgba="0 0.369 0.722 1" friction="0 0 0"/>
     </body>
-    <body name="top_fence_right" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="top_fence_right" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="top_fence_right" mesh="top_fence_right" rgba="0 0.369 0.722 1" friction="0 0 0"/>
     </body>
-    <body name="stopper" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="stopper" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="stopper" mesh="stopper" rgba="0 0.369 0.722 1"/>
     </body>
-    <body name="top_slope" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="top_slope" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="top_slope" mesh="top_slope" rgba="0 0.369 0.722 1"/>
     </body>
-    <body name="bottom_slope" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="bottom_slope" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="bottom_slope" mesh="bottom_slope" rgba="0 0.369 0.722 1"/>
     </body>
-    <body name="stopper_right" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="stopper_right" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="stopper_right" mesh="stopper_right" rgba="0 0.369 0.722 1"/>
     </body>
-    <body name="stopper_left" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="stopper_left" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="stopper_left" mesh="stopper_left" rgba="0 0.369 0.722 1"/>
     </body>
-    <body name="bottom_support_left" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="bottom_support_left" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="bottom_support_left" mesh="bottom_support_left" rgba="0 0.369 0.722 1"/>
     </body>
-    <body name="bottom_support_right" pos="0.177 0.0 0.0" euler="0 0 3.14159">
+    <body name="bottom_support_right" pos="0.135 0.0 0.0" euler="0 0 3.14159">
       <geom type="mesh" name="bottom_support_right" mesh="bottom_support_right" rgba="0 0.369 0.722 1"/>
     </body>
   </worldbody>
