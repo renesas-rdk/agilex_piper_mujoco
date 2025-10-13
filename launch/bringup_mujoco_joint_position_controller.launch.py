@@ -27,7 +27,7 @@ This launch file starts:
 - agilex_piper_gripper_position_controller: Position control for gripper (joint7-joint8)
 
 Usage:
-  ros2 launch agilex_piper_mujoco bringup_mujoco.launch.py
+  ros2 launch agilex_piper_mujoco bringup_mujoco_joint_position_controller.launch.py
 
 Test joint position commands:
   ros2 topic pub --once /agilex_piper_joint_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}"
