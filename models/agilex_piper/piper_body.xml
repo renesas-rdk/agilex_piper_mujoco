@@ -5,10 +5,10 @@
 
   <default>
     <default class="piper">
-      <joint frictionloss="0.3" armature="0.005"/>
+      <joint frictionloss="1" armature="0.01" damping="1200"/>
       <position inheritrange="1" forcerange="-100 100"/>
       <default class="finger">
-        <joint frictionloss="0" type="slide"/>
+        <joint frictionloss="1" type="slide" damping="800"/>
         <position forcerange="-10 10"/>
       </default>
       <default class="visual">
@@ -136,16 +136,18 @@
                       mass="0.0264823" diaginertia="0.001 0.001 0.001"/>
                     <joint name="joint7" axis="0 0 -1" class="finger" range="0 0.035"/>
                     <geom mesh="link7" material="gray_mat" class="visual"/>
-                    <geom type="box" size=".012 .015 .0025" pos="0 -0.015 -0.0025" rgba="1 0 0 .2" class="collision"/>
-                    <geom type="box" size=".015 .015 .0025" pos="0 -0.045 -0.0025" rgba="0 0 1 .2" class="collision"/>
+                    <!-- Main gripper finger pad with high friction -->
+                    <geom type="box" size=".010 .035 .001" pos="0 -0.03 0" contype="1" conaffinity="1" condim="4" 
+                          friction="3.0 0.5 0.05" solref="0.002 1" solimp="0.95 0.99 0.001"/>
                   </body>
                   <body name="link8" pos="0 0 0.13503" quat="1.89468e-08 -1.89469e-08 -0.707108 0.707105" gravcomp="1">
                     <inertial pos="0.000277817 0.0467674 -0.0092103" quat="0.553273 0.439968 -0.46134 0.536174"
                       mass="0.0264822" diaginertia="0.001 0.001 0.001"/>
                     <joint name="joint8" axis="0 0 1" class="finger" range="-0.035 0"/>
                     <geom mesh="link8" material="gray_mat" class="visual"/>
-                    <geom type="box" size=".012 .015 .0025" pos="0 0.015 -0.0025" rgba="1 0 0 .2" class="collision"/>
-                    <geom type="box" size=".015 .015 .0025" pos="0 0.045 -0.0025" rgba="0 0 1 .2" class="collision"/>
+                    <!-- Main gripper finger pad with high friction -->
+                    <geom type="box" size=".010 .035 .001" pos="0 0.03 0" contype="1" conaffinity="1" condim="4" 
+                          friction="3.0 0.5 0.05" solref="0.002 1" solimp="0.95 0.99 0.001"/>
                   </body>
                 </body>
               </body>
@@ -160,18 +162,15 @@
     <exclude body1="base_link" body2="link1"/>
   </contact>
 
-  <equality>
-    <joint joint1="joint8" joint2="joint7" polycoef="0 -1 0 0 0"/>
-  </equality>
-
   <actuator>
-    <position name="joint1" joint="joint1" class="piper" kp="80" kv="5"/>
-    <position name="joint2" joint="joint2" class="piper" kp="80" kv="5"/>
-    <position name="joint3" joint="joint3" class="piper" kp="80" kv="5"/>
-    <position name="joint4" joint="joint4" class="piper" kp="40" kv="5"/>
-    <position name="joint5" joint="joint5" class="piper" kp="10" kv="1.5"/>
-    <position name="joint6" joint="joint6" class="piper" kp="10" kv="1.5"/>
-    <position name="gripper" joint="joint7" class="finger" kp="40" kv="5"/>
+    <position name="joint1" joint="joint1" class="piper" kp="60" kv="8"/>
+    <position name="joint2" joint="joint2" class="piper" kp="60" kv="8"/>
+    <position name="joint3" joint="joint3" class="piper" kp="60" kv="8"/>
+    <position name="joint4" joint="joint4" class="piper" kp="30" kv="6"/>
+    <position name="joint5" joint="joint5" class="piper" kp="8" kv="2"/>
+    <position name="joint6" joint="joint6" class="piper" kp="8" kv="2"/>
+    <position name="joint7" joint="joint7" class="finger" kp="200" kv="20" forcerange="-100 100"/>
+    <position name="joint8" joint="joint8" class="finger" kp="200" kv="20" forcerange="-100 100"/>
   </actuator>
 
   <!-- Keyframe removed - incompatible with scenes that have free-floating objects -->
