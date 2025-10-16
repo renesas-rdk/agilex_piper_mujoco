@@ -132,36 +132,36 @@
     <light pos="0 0 1.5" dir="0 0 -1" directional="true" />
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" />
 
-    <!-- Demo objects: balls and cylinders - scaled to 50%, aligned at x=0.30 -->
-    <body name="ball1" pos="0.30 0.0 0.20">
+    <!-- Demo objects: balls - scaled to 50%, aligned at x=0.30, sorted by y position -->
+    <body name="ball1" pos="0.30 -0.05 0.20">
       <freejoint/>
       <geom type="sphere" name="ball1" size="0.0165" condim="3"
-       friction="1 .03 .003" rgba="0 0.6 0 1" contype="1" conaffinity="1" solref="0.01 1" density="600"/>
+        rgba="1 0 0 1" contype="1" conaffinity="1" solref="0.01 1" density="600" friction="1 .03 .003"/>
     </body>
-    <body name="ball2" pos="0.30 0.1 0.20">
+    <body name="ball2" pos="0.30 0.0 0.20">
       <freejoint/>
       <geom type="sphere" name="ball2" size="0.0165" condim="3"
-       friction="1 .03 .003" rgba="0.6 0.6 0 1" contype="1" conaffinity="1" solref="0.01 1" density="600"/>
+       friction="1 .03 .003" rgba="0 0.6 0 1" contype="1" conaffinity="1" solref="0.01 1" density="600"/>
     </body>
-    <body name="ball3" pos="0.30 0.20 0.20">
+    <body name="ball3" pos="0.30 0.05 0.20">
       <freejoint/>
       <geom type="sphere" name="ball3" size="0.0165" condim="3"
+        rgba="1 0.5 0 1" contype="1" conaffinity="1" solref="0.01 1" density="600" friction="1 .03 .003"/>
+    </body>
+    <body name="ball4" pos="0.30 0.1 0.20">
+      <freejoint/>
+      <geom type="sphere" name="ball4" size="0.0165" condim="3"
+       friction="1 .03 .003" rgba="0.6 0.6 0 1" contype="1" conaffinity="1" solref="0.01 1" density="600"/>
+    </body>
+    <body name="ball5" pos="0.30 0.15 0.20">
+      <freejoint/>
+      <geom type="sphere" name="ball5" size="0.0165" condim="3"
+        rgba="0.8 0 0.8 1" contype="1" conaffinity="1" solref="0.01 1" density="600" friction="1 .03 .003"/>
+    </body>
+    <body name="ball6" pos="0.30 0.20 0.20">
+      <freejoint/>
+      <geom type="sphere" name="ball6" size="0.0165" condim="3"
        friction="1 .03 .003" rgba="0.0 0.2 0.7 1" contype="1" conaffinity="1" solref="0.01 1" density="600"/>
-    </body>
-    <body name="cylinder1" pos="0.30 -0.05 0.20" euler="0 1.5708 0">
-      <freejoint/>
-      <geom type="cylinder" name="cylinder1" size="0.016 0.0135 0.005" condim="3"
-        rgba="0 0.7 0.7 1" contype="1" conaffinity="1" solref="0.01 1" density="500" friction="1 .03 .003"/>
-    </body>
-    <body name="cylinder2" pos="0.30 0.05 0.20" euler="0 1.5708 0">
-      <freejoint/>
-      <geom type="cylinder" name="cylinder2" size="0.016 0.0135 0.005" condim="3"
-        rgba="0.7 0.2 0 1" contype="1" conaffinity="1" solref="0.01 1" density="500" friction="1 .03 .003"/>
-    </body>
-    <body name="cylinder3" pos="0.30 0.15 0.20" euler="0 1.5708 0">
-      <freejoint/>
-      <geom type="cylinder" name="cylinder3" size="0.016 0.0135 0.005" condim="3"
-        rgba="0.3 0.2 0.7 1" contype="1" conaffinity="1" solref="0.01 1" density="500" friction="1 .03 .003"/>
     </body>
 
     <!-- Slope structure - aligned at x=0.3 with balls -->
