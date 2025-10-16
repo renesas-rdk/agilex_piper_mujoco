@@ -24,6 +24,19 @@ controller_manager:
     agilex_piper_cartesian_motion_controller:
       type: cartesian_motion_controller/CartesianMotionController
 
+joint_state_broadcaster:
+  ros__parameters:
+    use_urdf_to_filter: false
+    joints:
+      - joint1  # Base rotation
+      - joint2  # Shoulder
+      - joint3  # Elbow
+      - joint4  # Wrist 1
+      - joint5  # Wrist 2
+      - joint6  # Wrist 3
+      - joint7  # Left gripper
+      - joint8  # right gripper
+
 agilex_piper_joint_position_controller:
   ros__parameters:
     joints:
