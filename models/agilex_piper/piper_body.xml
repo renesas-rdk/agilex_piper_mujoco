@@ -5,10 +5,10 @@
 
   <default>
     <default class="piper">
-      <joint frictionloss="1" armature="0.01" damping="1200"/>
+      <joint frictionloss="1" armature="0.01" damping="2000"/>
       <position inheritrange="1" forcerange="-100 100"/>
       <default class="finger">
-        <joint frictionloss="1" type="slide" damping="800"/>
+        <joint frictionloss="1" type="slide" damping="1000"/>
         <position forcerange="-10 10"/>
       </default>
       <default class="visual">
