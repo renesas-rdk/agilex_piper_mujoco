@@ -59,7 +59,7 @@ Test gripper commands:
   # Close gripper
   ros2 topic pub --once /agilex_piper_gripper_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [0.0, 0.0]}"
 
-Note: 
+Note:
 - Joint trajectory controller provides smooth, time-parameterized motion between waypoints
 - Supports velocity and acceleration control for smoother movement
 - Action interface provides feedback during trajectory execution
@@ -81,7 +81,7 @@ def generate_launch_description():
     """Generate launch description for Agilex Piper MuJoCo simulation with trajectory control."""
     # Package paths
     agilex_piper_mujoco_path = get_package_share_directory('agilex_piper_mujoco')
-    
+
     # URDF file with MuJoCo ros2_control configuration
     xacro_file = os.path.join(
         agilex_piper_mujoco_path,

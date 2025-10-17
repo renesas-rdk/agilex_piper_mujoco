@@ -52,7 +52,7 @@ Monitor controller state:
   # Check controller status
   ros2 topic echo /agilex_piper_cartesian_motion_controller/status
 
-Note: 
+Note:
 - Cartesian motion controller uses inverse kinematics to convert Cartesian commands to joint positions
 """
 
@@ -72,7 +72,7 @@ def generate_launch_description():
     """Generate launch description for Agilex Piper MuJoCo simulation with Cartesian motion control."""
     # Package paths
     agilex_piper_mujoco_path = get_package_share_directory('agilex_piper_mujoco')
-    
+
     # URDF file with MuJoCo ros2_control configuration
     xacro_file = os.path.join(
         agilex_piper_mujoco_path,
